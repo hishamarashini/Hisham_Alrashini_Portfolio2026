@@ -1,0 +1,6 @@
+document.querySelectorAll('.project-card').forEach(card=>card.addEventListener('click',event=>{event.preventDefault();const box=document.querySelector('#lightbox'),img=document.querySelector('#lightboxImage'),caption=document.querySelector('#lightboxCaption');if(!box||!img)return;const source=card.querySelector('img');img.src=source.src;img.alt=source.alt;if(caption)caption.textContent=card.dataset.title||source.alt;box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}));
+function closePreview(){const box=document.querySelector('#lightbox');box?.classList.remove('open');box?.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.querySelector('#lightboxClose')?.addEventListener('click',closePreview);
+document.querySelector('#lightbox')?.addEventListener('click',e=>{if(e.target.id==='lightbox')closePreview();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePreview();});
+const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
