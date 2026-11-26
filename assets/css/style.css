@@ -1269,3 +1269,24 @@ Uses the existing HTML classes:
     }
 
 }
+.film-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+}
+
+.film-video-frame video,
+.film-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+.film-video-frame video {
+    object-fit: cover;
+}
